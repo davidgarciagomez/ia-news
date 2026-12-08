@@ -1,11 +1,11 @@
 /* =========================================================
-   IA News · temporada navideña (mismo patrón que disce)
+   IA News · temporada navideña (mismo patrón que Disce)
    Se activa sola del 1 de diciembre al 6 de enero (Reyes).
    Para verla fuera de temporada: agrega ?navidad=1 a la dirección.
    - Ícono de la pestaña con la bufanda de Disco.
    - Guirnalda de luces bajo el encabezado.
    - Nieve suave con botón para apagarla (y respeta "reducir movimiento").
-   - Tarjeta de Disco con sus velitas que se puede cerrar.
+   - Tarjeta de Disco con sus velitas, fija toda la temporada.
    ========================================================= */
 (function () {
   "use strict";
@@ -45,13 +45,14 @@
 
   /* ---------- Tarjeta de Disco ---------- */
   const grid = document.querySelector(".hero__grid");
-  if (grid && leer("ianews-navidad-tarjeta") !== "cerrada") {
+  // Fija toda la temporada (sin botón de cerrar), igual que en Disce: desaparece sola el 7 de enero.
+  if (grid) {
     const t = document.createElement("aside");
     t.className = "navidad-tarjeta";
     t.setAttribute("aria-label", "Saludo de temporada");
     const img = document.createElement("img");
     img.src = "assets/img/navidad-disco-tarjeta.webp";
-    img.alt = "Disco, el rinoceronte de disce, con bufanda navideña y velitas";
+    img.alt = "Disco, el rinoceronte de Disce, con bufanda navideña y velitas";
     img.width = 400; img.height = 239;
     const texto = document.createElement("div");
     const titulo = document.createElement("strong");
@@ -59,13 +60,7 @@
     const p = document.createElement("p");
     p.textContent = "Disco ya prendió sus velitas. Que este diciembre te llegue con luz, descanso y muchas buenas noticias.";
     texto.append(titulo, p);
-    const cerrar = document.createElement("button");
-    cerrar.type = "button";
-    cerrar.className = "navidad-tarjeta__cerrar";
-    cerrar.setAttribute("aria-label", "Cerrar saludo");
-    cerrar.textContent = "×";
-    cerrar.addEventListener("click", () => { t.remove(); guardar("ianews-navidad-tarjeta", "cerrada"); });
-    t.append(img, texto, cerrar);
+    t.append(img, texto);
     grid.after(t);
   }
 

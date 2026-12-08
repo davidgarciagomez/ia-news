@@ -1,4 +1,4 @@
-/* disce radar · lógica principal (sin frameworks).
+/* IA News · lógica principal (sin frameworks).
    Fuentes: /api/noticias (RSS en vivo), /api/mercados (precios) y data/contenido.js (selección curada). */
 (function () {
   "use strict";
@@ -76,6 +76,9 @@
 
   // Si una foto falla (enlace roto o bloqueado), se cambia por el fondo de la paleta.
   document.addEventListener("error", (e) => {
+    if (e.target.tagName === "IMG" && e.target.closest(".ia__logo")) {
+      const caja = e.target.closest(".ia__logo"); e.target.remove(); caja.classList.add("sin-logo"); return;
+    }
     if (e.target.tagName === "IMG" && e.target.closest(".noticia__foto, .alerta__foto")) {
       const fig = e.target.closest("figure, span"); e.target.remove(); fig.classList.add("sin-foto");
       fig.querySelector("figcaption")?.remove();
@@ -151,7 +154,7 @@
     const lista = (DATA.herramientas || []).filter((h) => cat === "todas" || h.categoria === cat);
     $("#ia-lista").innerHTML = lista.map((h) => `
       <a class="ia" href="${esc(urlSegura(h.url))}" target="_blank" rel="noopener">
-        <div class="ia__top"><span class="ia__logo" aria-hidden="true">${esc(h.nombre.charAt(0))}</span>
+        <div class="ia__top"><span class="ia__logo${h.logo ? " ia__logo--img" : ""}" aria-hidden="true">${h.logo && /^assets\/logos\/[\w.-]+$/.test(h.logo) ? `<img src="${esc(h.logo)}" alt="" width="44" height="44" loading="lazy">` : ""}<b>${esc(h.nombre.charAt(0))}</b></span>
           ${h.gratis ? '<span class="chip chip--bueno">Plan gratis</span>' : '<span class="chip chip--neutral">De pago</span>'}</div>
         <h3>${esc(h.nombre)}</h3><p>${esc(h.descripcion)}</p>
         <span class="ia__cat">${esc(CATS_IA[h.categoria] || "")}</span>

@@ -240,175 +240,200 @@ window.RADAR = {
    "categoria": "video",
    "descripcion": "Convierte videos largos en clips cortos para redes, con subtítulos automáticos y ajuste a formato vertical.",
    "gratis": true,
-   "url": "https://www.opus.pro"
+   "url": "https://www.opus.pro",
+   "logo": "assets/logos/opusclip.png"
   },
   {
    "nombre": "Pika",
    "categoria": "video",
    "descripcion": "Genera videos cortos a partir de texto o imágenes, con varios modelos de IA en un solo lugar.",
    "gratis": true,
-   "url": "https://pika.art"
+   "url": "https://pika.art",
+   "logo": "assets/logos/pika.png"
   },
   {
    "nombre": "Vizard",
    "categoria": "video",
    "descripcion": "Recorta automáticamente los mejores momentos de un video, agrega subtítulos y permite programar publicaciones.",
    "gratis": true,
-   "url": "https://vizard.ai"
+   "url": "https://vizard.ai",
+   "logo": "assets/logos/vizard.png"
   },
   {
    "nombre": "Kapwing",
    "categoria": "video",
    "descripcion": "Editor de video en el navegador con subtítulos, doblaje, texto a voz y limpieza de audio con IA.",
    "gratis": true,
-   "url": "https://www.kapwing.com"
+   "url": "https://www.kapwing.com",
+   "logo": "assets/logos/kapwing.webp"
   },
   {
    "nombre": "Ideogram",
    "categoria": "imagen",
    "descripcion": "Crea imágenes a partir de texto y destaca por escribir bien letras dentro de la imagen: logos, carteles y memes.",
    "gratis": true,
-   "url": "https://ideogram.ai"
+   "url": "https://ideogram.ai",
+   "logo": "assets/logos/ideogram.png"
   },
   {
    "nombre": "Krea",
    "categoria": "imagen",
    "descripcion": "Plataforma creativa para generar y mejorar imágenes y videos, con generación en tiempo real.",
    "gratis": true,
-   "url": "https://www.krea.ai"
+   "url": "https://www.krea.ai",
+   "logo": "assets/logos/krea.png"
   },
   {
    "nombre": "Recraft",
    "categoria": "imagen",
    "descripcion": "Genera imágenes e ilustraciones vectoriales, útil para logos, íconos y material gráfico editable.",
    "gratis": true,
-   "url": "https://www.recraft.ai"
+   "url": "https://www.recraft.ai",
+   "logo": "assets/logos/recraft.png"
   },
   {
    "nombre": "Clipdrop",
    "categoria": "imagen",
    "descripcion": "Kit de herramientas para fotos: quitar fondos, borrar objetos, ampliar imágenes y cambiar la iluminación.",
    "gratis": true,
-   "url": "https://clipdrop.co"
+   "url": "https://clipdrop.co",
+   "logo": "assets/logos/clipdrop.png"
   },
   {
    "nombre": "Photoroom",
    "categoria": "imagen",
    "descripcion": "Editor de fotos de producto: quita fondos, crea fondos con IA y prepara imágenes para tiendas en línea.",
    "gratis": false,
-   "url": "https://www.photoroom.com"
+   "url": "https://www.photoroom.com",
+   "logo": "assets/logos/photoroom.png"
   },
   {
    "nombre": "Suno",
    "categoria": "audio",
    "descripcion": "Crea canciones completas, con letra y voz, a partir de una idea escrita.",
    "gratis": true,
-   "url": "https://suno.com"
+   "url": "https://suno.com",
+   "logo": "assets/logos/suno.png"
   },
   {
    "nombre": "ElevenLabs",
    "categoria": "audio",
    "descripcion": "Voces sintéticas muy naturales para narrar textos, doblar videos, clonar la voz y crear efectos de sonido.",
    "gratis": true,
-   "url": "https://elevenlabs.io"
+   "url": "https://elevenlabs.io",
+   "logo": "assets/logos/elevenlabs.png"
   },
   {
    "nombre": "Adobe Podcast (Enhance Speech)",
    "categoria": "audio",
    "descripcion": "Limpia grabaciones de voz en el navegador: quita ruido de fondo y hace que suenen como en estudio.",
    "gratis": true,
-   "url": "https://podcast.adobe.com/enhance"
+   "url": "https://podcast.adobe.com/enhance",
+   "logo": "assets/logos/adobe-podcast.svg"
   },
   {
    "nombre": "Speechify",
    "categoria": "audio",
    "descripcion": "Lee en voz alta páginas web, PDF y documentos; útil para estudiar o escuchar mientras haces otras cosas.",
    "gratis": true,
-   "url": "https://speechify.com"
+   "url": "https://speechify.com",
+   "logo": "assets/logos/speechify.png"
   },
   {
    "nombre": "QuillBot",
    "categoria": "escritura",
    "descripcion": "Parafrasea, resume y corrige gramática; incluye traductor y generador de citas.",
    "gratis": true,
-   "url": "https://quillbot.com"
+   "url": "https://quillbot.com",
+   "logo": "assets/logos/quillbot.png"
   },
   {
    "nombre": "LanguageTool",
    "categoria": "escritura",
    "descripcion": "Corrector de gramática, ortografía y estilo con buen soporte en español; funciona como extensión del navegador.",
    "gratis": true,
-   "url": "https://languagetool.org"
+   "url": "https://languagetool.org",
+   "logo": "assets/logos/languagetool.png"
   },
   {
    "nombre": "Wordtune",
    "categoria": "escritura",
    "descripcion": "Propone formas alternativas de escribir una frase, resume textos y ajusta el tono.",
    "gratis": true,
-   "url": "https://www.wordtune.com"
+   "url": "https://www.wordtune.com",
+   "logo": "assets/logos/wordtune.png"
   },
   {
    "nombre": "Hemingway Editor",
    "categoria": "escritura",
    "descripcion": "Señala frases difíciles de leer y ayuda a escribir más claro; su versión Plus usa IA para corregir y ajustar el tono.",
    "gratis": false,
-   "url": "https://hemingwayapp.com"
+   "url": "https://hemingwayapp.com",
+   "logo": "assets/logos/hemingway-editor.png"
   },
   {
    "nombre": "Gamma",
    "categoria": "diseno",
    "descripcion": "Crea presentaciones, documentos y páginas web a partir de un tema o un texto, con diseño automático.",
    "gratis": true,
-   "url": "https://gamma.app"
+   "url": "https://gamma.app",
+   "logo": "assets/logos/gamma.svg"
   },
   {
    "nombre": "Napkin AI",
    "categoria": "diseno",
    "descripcion": "Convierte textos en infografías, diagramas, mapas mentales y gráficos listos para usar.",
    "gratis": true,
-   "url": "https://www.napkin.ai"
+   "url": "https://www.napkin.ai",
+   "logo": "assets/logos/napkin-ai.png"
   },
   {
    "nombre": "Pitch",
    "categoria": "diseno",
    "descripcion": "Herramienta de presentaciones con IA, plantillas y enlaces para compartir con estadísticas de visualización.",
    "gratis": true,
-   "url": "https://pitch.com"
+   "url": "https://pitch.com",
+   "logo": "assets/logos/pitch.png"
   },
   {
    "nombre": "Beautiful.ai",
    "categoria": "diseno",
    "descripcion": "Presentaciones con diapositivas que se acomodan solas para mantener un diseño profesional.",
    "gratis": false,
-   "url": "https://www.beautiful.ai"
+   "url": "https://www.beautiful.ai",
+   "logo": "assets/logos/beautiful-ai.png"
   },
   {
    "nombre": "Elicit",
    "categoria": "productividad",
    "descripcion": "Asistente de investigación que busca y resume artículos científicos y extrae datos de ellos.",
    "gratis": true,
-   "url": "https://elicit.com"
+   "url": "https://elicit.com",
+   "logo": "assets/logos/elicit.png"
   },
   {
    "nombre": "Consensus",
    "categoria": "productividad",
    "descripcion": "Buscador que responde preguntas con base en estudios científicos revisados por pares.",
    "gratis": true,
-   "url": "https://consensus.app"
+   "url": "https://consensus.app",
+   "logo": "assets/logos/consensus.png"
   },
   {
    "nombre": "Otter.ai",
    "categoria": "productividad",
    "descripcion": "Transcribe reuniones y conversaciones, identifica a quién habla y genera resúmenes y tareas.",
    "gratis": true,
-   "url": "https://otter.ai"
+   "url": "https://otter.ai",
+   "logo": "assets/logos/otter-ai.png"
   },
   {
    "nombre": "Fathom",
    "categoria": "productividad",
    "descripcion": "Graba y transcribe videollamadas de Zoom, Meet y Teams y entrega resúmenes automáticos.",
    "gratis": true,
-   "url": "https://www.fathom.ai"
+   "url": "https://www.fathom.ai",
+   "logo": "assets/logos/fathom.png"
   }
  ],
  "supabase": {
