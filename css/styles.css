@@ -251,3 +251,32 @@ html[data-theme="dark"] .ia__cat { color: var(--lila); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .ticker__track { flex-wrap: wrap; width: auto; }
 }
+
+/* ---------- Temporada navideña (js/navidad.js) · colores de la bufanda de Disco ---------- */
+:root { --navidad-rojo: #D93A3F; --navidad-verde: #2E9B57; }
+.nieve { position: fixed; inset: 0; z-index: 45; pointer-events: none; } /* debajo del header (50) */
+.luces { display: flex; justify-content: space-between; height: 10px; padding: 0 6px; overflow: hidden; background: var(--azul-noche); }
+html[data-theme="dark"] .luces { background: #00033D; }
+.luces i { flex: none; width: 6px; height: 8px; margin-top: 1px; border-radius: 50% 50% 45% 45%; background: var(--navidad-rojo); box-shadow: 0 0 6px 1px currentColor; color: var(--navidad-rojo); animation: titilar 2.4s ease-in-out infinite; }
+.luces i:nth-child(4n+2) { background: #FFFFFF; color: #FFFFFF; animation-delay: .6s; }
+.luces i:nth-child(4n+3) { background: var(--navidad-verde); color: var(--navidad-verde); animation-delay: 1.2s; }
+.luces i:nth-child(4n+4) { background: var(--lila); color: var(--lila); animation-delay: 1.8s; }
+@keyframes titilar { 50% { opacity: .35; box-shadow: none; } }
+@media (max-width: 600px) { .luces i:nth-child(n+25) { display: none; } }
+.navidad-tag { margin-left: 4px; padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid var(--linea); font-size: 12px; letter-spacing: .04em; color: var(--navidad-rojo); display: inline-flex; align-items: center; gap: 6px; }
+.navidad-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--navidad-verde); box-shadow: 0 0 0 2px rgba(46,155,87,.2); }
+html[data-theme="dark"] .navidad-tag { color: #FF8A8E; }
+.icon-btn--nieve[aria-pressed="true"] { background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--glow); }
+.navidad-tarjeta { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; max-width: 560px; width: min(100% - 40px, 560px); margin: 44px auto 0; padding: 10px 52px 10px 10px; text-align: left; border-radius: 22px; background: #00033D; color: #fff; box-shadow: 0 24px 50px -24px rgba(0,3,61,.7); }
+.navidad-tarjeta img { width: 150px; height: auto; flex: none; border-radius: 14px; }
+.navidad-tarjeta strong { display: block; font-size: 18px; margin-bottom: 2px; }
+.navidad-tarjeta p { margin: 0; font-size: 14px; line-height: 1.45; color: #DDD8F6; }
+.navidad-tarjeta__cerrar { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.navidad-tarjeta__cerrar:hover { background: rgba(255,255,255,.24); }
+.navidad-tarjeta__cerrar:focus-visible { outline: 2px solid #FFCCF2; outline-offset: 2px; }
+html[data-theme="dark"] .navidad-tarjeta { box-shadow: 0 0 0 1px var(--linea), 0 24px 50px -24px rgba(0,0,0,.8); }
+@media (max-width: 500px) { .navidad-tarjeta { margin-top: 32px; } .navidad-tarjeta img { width: 96px; } .navidad-tarjeta p { font-size: 13px; } }
+@media (max-width: 420px) { .navidad-tarjeta { gap: 10px; } .navidad-tarjeta img { width: 72px; } .navidad-tarjeta strong { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .luces i { animation: none !important; } }
+.hero .eyebrow { flex-wrap: wrap; row-gap: 6px; }
+.hero .eyebrow #hora, .navidad-tag { white-space: nowrap; }
