@@ -10,8 +10,8 @@ const FEEDS = [
   { fuente: "Infobae", url: "https://www.infobae.com/arc/outboundfeeds/rss/category/economia/", base: "mercados", general: true },
   { fuente: "Portafolio", url: "https://www.portafolio.co/rss/economia", base: "mercados" },
   { fuente: "La República", url: "https://www.larepublica.co/rss/", base: "mercados", general: true },
-  { fuente: "BeInCrypto", url: "https://es.beincrypto.com/feed/", base: "cripto" },
-  { fuente: "DiarioBitcoin", url: "https://www.diariobitcoin.com/feed/", base: "cripto" },
+  { fuente: "BeInCrypto", url: "https://es.beincrypto.com/feed/", base: "cripto", general: true },
+  { fuente: "DiarioBitcoin", url: "https://www.diariobitcoin.com/feed/", base: "cripto", general: true },
   { fuente: "Xataka", url: "https://www.xataka.com/feedburner.xml", base: "tecnologia", general: true },
   { fuente: "Genbeta", url: "https://www.genbeta.com/feedburner.xml", base: "tecnologia" },
   { fuente: "Hipertextual", url: "https://hipertextual.com/feed", base: "tecnologia", general: true },
@@ -30,7 +30,9 @@ const recortar = (s, n) => (s.length > n ? s.slice(0, s.lastIndexOf(" ", n)) + "
 function imagenDelItem(it) {
   const urls = [...it.matchAll(/<(?:media:content|media:thumbnail|enclosure)[^>]*url="([^"]+)"/g), ...it.matchAll(/<img[^>]*src=["']([^"']+)/g)]
     .map((m) => decode(m[1]));
-  return urls.find((u) => /^https:/.test(u) && !/\.(mp4|mp3|m3u8)|imrworldwide|pixel|feedburner|gravatar/i.test(u)) || "";
+  const url = urls.find((u) => /^https:/.test(u) && !/\.(mp4|mp3|m3u8)|imrworldwide|pixel|feedburner|gravatar/i.test(u)) || "";
+  // BBC Mundo entrega miniaturas de 240 px; su servidor de imágenes da el mismo archivo a 800 px.
+  return url.replace(/(ichef\.bbci\.co\.uk\/ace\/ws\/)\d+\//, "$1800/");
 }
 
 async function leer(feed) {

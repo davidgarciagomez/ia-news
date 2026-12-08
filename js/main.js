@@ -49,12 +49,32 @@
       .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
   }
 
+  // Variedad de medios: en cada bloque de 9 noticias, máximo 2 del mismo medio
+  // (algunos medios publican muy seguido y llenaban la portada). Se conserva el orden por fecha.
+  function diversificar(lista, porBloque = 2, bloque = 9) {
+    const salida = [], espera = [...lista];
+    while (espera.length) {
+      const inicio = salida.length - (salida.length % bloque);
+      const cuenta = (f) => salida.slice(inicio).filter((n) => n.fuente === f).length;
+      const i = espera.findIndex((n) => cuenta(n.fuente) < porBloque);
+      salida.push(espera.splice(i === -1 ? 0 : i, 1)[0]);
+    }
+    return salida;
+  }
+
+  // Las fotos de los medios pueden pesar más de 1 MB: se piden achicadas (WebP) a wsrv.nl,
+  // un servicio libre de redimensionado. Si falla, se carga la foto original (ver el manejador de errores).
+  const achicar = (url, ancho) => `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${ancho}&we&output=webp&q=72`;
+  function imgMedio(url, ancho, extra = "") {
+    return `<img src="${esc(achicar(url, ancho))}" data-orig="${esc(url)}" alt="" decoding="async" referrerpolicy="no-referrer" ${extra}>`;
+  }
+
   // Foto original del medio (con crédito) y, encima, la empresa o persona protagonista.
   // Si no hay foto o no carga, se muestra un fondo de la paleta con el nombre del protagonista.
-  function foto(n) {
+  function foto(n, destacada) {
     const img = n.imagen ? urlSegura(n.imagen) : "";
     return `<figure class="noticia__foto${img && img !== "#" ? "" : " sin-foto"}">
-      ${img && img !== "#" ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
+      ${img && img !== "#" ? imgMedio(img, destacada ? 1000 : 720, destacada ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"') : ""}
       <span class="noticia__fondo" aria-hidden="true">${esc(n.entidad || CATS[n.categoria] || "IA News")}</span>
       ${n.entidad ? `<span class="noticia__entidad">${esc(n.entidad)}</span>` : ""}
       ${img && img !== "#" ? `<figcaption>Foto: ${esc(n.fuente || "medio original")}</figcaption>` : ""}
@@ -63,7 +83,7 @@
 
   function tarjeta(n, destacada) {
     return `<a class="noticia${destacada ? " noticia--destacada" : ""}" href="${esc(urlSegura(n.url))}" target="_blank" rel="noopener">
-      ${foto(n)}
+      ${foto(n, destacada)}
       <div class="noticia__cuerpo">
         <div class="noticia__meta"><span class="noticia__cat">${esc(CATS[n.categoria] || "General")}</span>
           <span class="chip chip--${esc(n.tono in TONOS ? n.tono : "neutral")}">${esc(TONOS[n.tono] || TONOS.neutral)}</span></div>
@@ -78,6 +98,10 @@
   document.addEventListener("error", (e) => {
     if (e.target.tagName === "IMG" && e.target.closest(".ia__logo")) {
       const caja = e.target.closest(".ia__logo"); e.target.remove(); caja.classList.add("sin-logo"); return;
+    }
+    // Si falla la versión achicada, se intenta una vez con la foto original del medio.
+    if (e.target.tagName === "IMG" && e.target.dataset.orig) {
+      const orig = e.target.dataset.orig; delete e.target.dataset.orig; e.target.src = orig; return;
     }
     if (e.target.tagName === "IMG" && e.target.closest(".noticia__foto, .alerta__foto")) {
       const fig = e.target.closest("figure, span"); e.target.remove(); fig.classList.add("sin-foto");
@@ -99,7 +123,7 @@
     const malas = todas.filter((n) => n.categoria === "regulacion" || n.tono === "malo").slice(0, 6);
     $("#alertas-lista").innerHTML = malas.length ? malas.map((n) => `
       <a class="alerta" href="${esc(urlSegura(n.url))}" target="_blank" rel="noopener">
-        <span class="alerta__foto${n.imagen && urlSegura(n.imagen) !== "#" ? "" : " sin-foto"}" aria-hidden="true">${n.imagen && urlSegura(n.imagen) !== "#" ? `<img src="${esc(urlSegura(n.imagen))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<b>⚠</b></span>
+        <span class="alerta__foto${n.imagen && urlSegura(n.imagen) !== "#" ? "" : " sin-foto"}" aria-hidden="true">${n.imagen && urlSegura(n.imagen) !== "#" ? imgMedio(urlSegura(n.imagen), 200, 'loading="lazy" fetchpriority="low"') : ""}<b>⚠</b></span>
         <div><h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || n.fuente || "")} · ${esc(haceCuanto(n.fecha))}</p></div>
       </a>`).join("") : `<p class="lead--claro">Sin alertas importantes por ahora.</p>`;
   }
@@ -120,12 +144,12 @@
   $("#mas").addEventListener("click", () => { visibles += 9; pintarNoticias(); });
 
   $("#lista").innerHTML = '<div class="esqueleto"></div>'.repeat(6);
-  todas = normalizar(DATA.noticias || []);
+  todas = diversificar(normalizar(DATA.noticias || []));
 
   fetch("/api/noticias")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => {
-      todas = normalizar([...(d.noticias || []), ...(DATA.noticias || [])]);
+      todas = diversificar(normalizar([...(d.noticias || []), ...(DATA.noticias || [])]));
       $("#estado").textContent = `Noticias en vivo de ${d.fuentes || "varios"} medios · se actualizan cada 15 minutos.`;
     })
     .catch(() => { $("#estado").textContent = "Mostrando la selección curada del equipo (el feed en vivo no respondió)."; })

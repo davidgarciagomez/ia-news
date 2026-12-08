@@ -11,16 +11,20 @@ const TEMAS = [
 ];
 
 // Devuelve el tema de la noticia. Si no coincide con nada: el tema por defecto del medio (o null para descartarla).
+// "Sin arancel" o "libre de aranceles" es lo contrario de una sanción: no debe activar la alarma.
+const NEUTRALIZAR = /\b(sin|libres? de|elimina(?:n|r)?|exent[oa]s? de)\s+(los\s+)?arancel(es)?/gi;
 export function clasificar(texto, porDefecto) {
+  texto = texto.replace(NEUTRALIZAR, "");
   for (const [cat, re] of TEMAS) if (re.test(texto)) return cat;
   return porDefecto;
 }
 
-const MALAS = /bloque|sanci[oó]n|sancion|prohib|multa|demanda|arancel|ca[ií]da|\bcae\b|\bcaen\b|desplom|p[eé]rdida|hackeo|filtraci[oó]n|fraude|\bveta|recorte|crisis|despid|quiebra|restric|estafa|alerta|riesgo|investigaci[oó]n contra/i;
+const MALAS = /bloque|sanci[oó]n|sancion|prohib|multa|demanda|arancel|ca[ií]da|\bcae\b|\bcaen\b|desplom|p[eé]rdida|hackeo|filtraci[oó]n|fraude|\bveta|recorte|crisis|despid|quiebra|restric|estafa|alerta|\brob(a|an|o|ar|aron)\b|intrusi[oó]n|ciberataque|investigaci[oó]n contra/i;
 const BUENAS = /r[eé]cord|\bsube|\bsuben|repunte|lanza|\bnuev[oa]|gratis|\balza|ganancia|crece|aprueba|acuerdo|mejora|disponible|\bllega/i;
 // Cosas que son malas cuando suben (inflación, desempleo, riesgo país, precios).
-const MALAS_AL_SUBIR = /(inflaci[oó]n|desempleo|riesgo pa[ií]s|precios?|deuda|tarifas?)[^.]*(alza|sube|suben|aument|dispar|r[eé]cord)|(alza|sube|aument)[^.]*(inflaci[oó]n|desempleo|precios?)/i;
+const MALAS_AL_SUBIR = /(inflaci[oó]n|desempleo|riesgo pa[ií]s|precios?|deuda|tarifas?)[^.]*(alza|sube|suben|subi[oó]|aument|dispar|r[eé]cord)|(alza|sube|aument)[^.]*(inflaci[oó]n|desempleo|precios?)/i;
 export function tono(titulo) {
+  titulo = titulo.replace(NEUTRALIZAR, "");
   if (MALAS.test(titulo) || MALAS_AL_SUBIR.test(titulo)) return "malo";
   if (BUENAS.test(titulo)) return "bueno";
   return "neutral";

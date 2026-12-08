@@ -24,3 +24,9 @@ La información es educativa y no constituye asesoría financiera.
 - Bitcoin y Ethereum: [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) (CC0).
 - Banderas de EE. UU., Colombia y la Unión Europea: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
 - Solana, bandera de México (versión liviana), barril de petróleo y lingote de oro: dibujados para IA News.
+
+## Fuente
+Space Grotesk (SIL Open Font License 1.1), alojada en `assets/fuentes/`.
+
+## Fotos de noticias
+Se muestran achicadas en WebP mediante [wsrv.nl](https://wsrv.nl) (servicio libre de redimensionado); si falla, se carga la foto original del medio.
