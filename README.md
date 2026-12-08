@@ -19,3 +19,8 @@ Abre http://localhost:5173
 `git push` a `main`: Vercel despliega solo.
 
 La información es educativa y no constituye asesoría financiera.
+
+## Íconos de la cinta de mercados (`assets/iconos/`)
+- Bitcoin y Ethereum: [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) (CC0).
+- Banderas de EE. UU., Colombia y la Unión Europea: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
+- Solana, bandera de México (versión liviana), barril de petróleo y lingote de oro: dibujados para IA News.

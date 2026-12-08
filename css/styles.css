@@ -115,8 +115,10 @@ html[data-theme="dark"] .icon-btn__luna { display: inline; }
 .ticker { border-top: 1px solid var(--linea); overflow: hidden; background: var(--grad-hondo); color: #fff; }
 .ticker__track { display: flex; gap: 34px; width: max-content; padding: 8px 20px; font-size: 14px; animation: deslizar 45s linear infinite; }
 .ticker:hover .ticker__track { animation-play-state: paused; }
-.ticker__item { white-space: nowrap; }
-.ticker__item b { font-weight: 600; margin-right: 6px; }
+.ticker__item { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+.ticker__icono { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; background: rgba(255,255,255,.95); box-shadow: 0 0 0 1.5px rgba(255,255,255,.35); }
+.ticker__icono[src*="oro"], .ticker__icono[src*="petroleo"] { padding: 1px; }
+.ticker__item b { font-weight: 600; }
 .ticker__item .sube { color: #7CF2C2; }
 .ticker__item .baja { color: #FF9FB5; }
 .ticker .muted { color: rgba(255,255,255,.75); }

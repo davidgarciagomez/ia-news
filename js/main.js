@@ -139,7 +139,8 @@
       const items = (d.items || []).map((m) => {
         const c = m.cambio == null ? NaN : Number(m.cambio);
         const flecha = isNaN(c) ? "" : `<span class="${c >= 0 ? "sube" : "baja"}">${c >= 0 ? "▲" : "▼"} ${Math.abs(c).toFixed(2)}%</span>`;
-        return `<span class="ticker__item"><b>${esc(m.nombre)}</b>${esc(formato(m.precio, m.moneda))} ${flecha}</span>`;
+        const ic = /^[a-z0-9-]+$/.test(m.icono || "") ? `<img class="ticker__icono" src="assets/iconos/${m.icono}.svg" alt="" width="20" height="20">` : "";
+        return `<span class="ticker__item">${ic}<b>${esc(m.nombre)}</b>${esc(formato(m.precio, m.moneda))} ${flecha}</span>`;
       }).join("");
       if (items) $("#ticker").innerHTML = items + items; // duplicado para el bucle continuo
     })

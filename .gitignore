@@ -2,3 +2,6 @@ node_modules/
 .vercel/
 .env*
 graphify-out/cache/
+
+# Archivos personales (no se publican)
+Coas de Disce/
