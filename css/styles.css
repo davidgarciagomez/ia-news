@@ -87,7 +87,12 @@ html[data-theme="dark"] .hl { background-image: linear-gradient(90deg, #C3B4FF, 
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 48px; }
 .brand__radar { width: 30px; height: 30px; border-radius: 50%; background: var(--grad); position: relative; box-shadow: var(--glow); overflow: hidden; }
 .brand__radar::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 2px solid rgba(255,255,255,.75); }
-.brand__radar::after { content: ""; position: absolute; left: 50%; top: 50%; width: 50%; height: 2px; background: #fff; transform-origin: 0 50%; animation: barrer 3.5s linear infinite; }
+/* Barrido del radar: una vuelta cada 6 s, con estela; en cada vuelta js/main.js pone un punto en un lugar al azar */
+.brand__barrido { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0deg, rgba(255,255,255,.45) 60deg, transparent 60deg); animation: barrer var(--vuelta, 6s) linear infinite; }
+.brand__barrido::after { content: ""; position: absolute; left: 50%; top: 50%; width: 50%; height: 2px; margin-top: -1px; background: #fff; }
+.brand__punto { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(255,255,255,.9); opacity: 0; }
+.brand__punto.detectado { animation: detectar var(--vuelta, 6s) ease-out forwards; }
+@keyframes detectar { 0% { opacity: 1; transform: scale(1.8); } 10% { opacity: 1; transform: scale(1); } 75%, 100% { opacity: 0; transform: scale(.8); } }
 @keyframes barrer { to { transform: rotate(360deg); } }
 .wordmark { font-weight: 700; letter-spacing: -0.05em; line-height: 1; font-size: 28px; white-space: nowrap; color: var(--negro); }
 .wordmark--sm { font-size: 24px; }

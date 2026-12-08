@@ -211,4 +211,38 @@
     } catch { msg.textContent = "No pudimos guardar tu correo. Intenta de nuevo en un rato."; }
     finally { boton.disabled = false; }
   });
+
+  /* ---------- Radar del logo: en cada vuelta "detecta" un punto en un lugar al azar ---------- */
+  (function radar() {
+    const barrido = document.querySelector(".brand__barrido");
+    const punto = document.querySelector(".brand__punto");
+    if (!barrido || !punto) return;
+    const VUELTA = 6; // segundos; igual que --vuelta en el CSS
+    function nuevoPunto() {
+      const angulo = Math.random() * 360;          // 0° = derecha, sentido horario (igual que el barrido)
+      const radio = 22 + Math.random() * 20;       // % del radar, para que quede dentro del círculo
+      const rad = angulo * Math.PI / 180;
+      punto.style.setProperty("--x", (50 + radio * Math.cos(rad)).toFixed(1) + "%");
+      punto.style.setProperty("--y", (50 + radio * Math.sin(rad)).toFixed(1) + "%");
+      const momento = angulo / 360 * VUELTA * 1000;  // ms desde el inicio de la vuelta en que el barrido pasa por ahí
+      punto.style.animationDelay = "0s";
+      punto.classList.remove("detectado");
+      void punto.offsetWidth; // reinicia la animación
+      punto.classList.add("detectado");
+      // Se enciende justo cuando el barrido pasa por ese ángulo: ambos usan el mismo reloj
+      const giro = barrido.getAnimations ? barrido.getAnimations()[0] : null;
+      const brillo = punto.getAnimations ? punto.getAnimations()[0] : null;
+      if (giro && brillo && giro.startTime != null && document.timeline) {
+        const ahora = document.timeline.currentTime;
+        const inicioVuelta = giro.startTime + Math.floor((ahora - giro.startTime) / (VUELTA * 1000)) * VUELTA * 1000;
+        let enciende = inicioVuelta + momento;
+        if (enciende < ahora) enciende += VUELTA * 1000; // ya pasó en esta vuelta: queda para la siguiente
+        brillo.startTime = enciende;
+      } else {
+        punto.style.animationDelay = (momento / 1000).toFixed(2) + "s";
+      }
+    }
+    nuevoPunto();
+    barrido.addEventListener("animationiteration", (e) => { if (e.target === barrido) nuevoPunto(); });
+  })();
 })();
