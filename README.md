@@ -1,0 +1,21 @@
+# IA News · Powered by disce
+
+Noticias de mercados, cripto, tecnología e inteligencia artificial en español claro: lo bueno, los bloqueos y sanciones, y herramientas de IA poco conocidas.
+
+## Cómo funciona
+- `index.html`, `css/`, `js/`: sitio en HTML, CSS y JS puro (sin frameworks ni build).
+- `api/noticias.js`: junta los feeds RSS oficiales de 11 medios en español, con foto (crédito al medio), tema, tono y protagonista. Caché de 15 min en Vercel.
+- `api/mercados.js`: precios para la cinta (índices, oro, petróleo, cripto, divisas). Caché de 5 min.
+- `data/investigacion.json`: noticias verificadas y directorio de herramientas de IA que recopila el agente investigador. Después de editarlo: `node construir-datos.mjs`.
+- `supabase/suscriptores.sql`: tabla del boletín (ejecutar una vez en el panel de Supabase).
+
+## Ver en local
+```
+node dev-server.mjs
+```
+Abre http://localhost:5173
+
+## Publicar
+`git push` a `main`: Vercel despliega solo.
+
+La información es educativa y no constituye asesoría financiera.

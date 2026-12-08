@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA News · Mercados, tecnología e inteligencia artificial al día</title>
+<meta name="description" content="Noticias de mercados, cripto, tecnología e inteligencia artificial explicadas en español claro: lo bueno, los bloqueos, las sanciones y las herramientas de IA que casi nadie conoce.">
+<meta property="og:title" content="IA News · Mercados, tecnología e inteligencia artificial al día">
+<meta property="og:description" content="Lo bueno y lo no tan bueno de los mercados y la IA, en un solo lugar.">
+<meta name="theme-color" content="#0033FF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="js/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2">
+<script src="data/contenido.js?v=2" defer></script>
+<script src="js/main.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#noticias">Saltar a las noticias</a>
+
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" href="#inicio" aria-label="IA News, inicio">
+      <span class="brand__radar" aria-hidden="true"></span>
+      <span class="wordmark">IA <span class="hl">News</span></span>
+      <span class="powered hide-sm">by disce</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#noticias">Noticias</a>
+      <a href="#alertas">Bloqueos y sanciones</a>
+      <a href="#herramientas">Herramientas IA</a>
+      <a href="#boletin">Boletín</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
+        <span class="icon-btn__sol" aria-hidden="true">☀</span><span class="icon-btn__luna" aria-hidden="true">☾</span>
+      </button>
+      <a class="btn btn--ghost btn--sm hide-sm" href="https://disce-two.vercel.app/" rel="noopener">Cursos disce</a>
+      <button class="menu-toggle" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Mercados en vivo">
+    <div class="ticker__track" id="ticker"><span class="ticker__item muted">Cargando mercados…</span></div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow"><span class="dot-live"></span> Actualizado <span id="hora">hoy</span></p>
+        <h1>El mundo cambia rápido. <span class="hl">Aquí te lo contamos claro.</span></h1>
+        <p class="lead">Mercados, cripto, tecnología e inteligencia artificial en español sencillo. Lo bueno, lo no tan bueno —bloqueos, sanciones, multas— y las herramientas de IA que casi nadie conoce.</p>
+        <div class="hero__cta">
+          <a class="btn btn--grad" href="#noticias">Ver lo último</a>
+          <a class="btn btn--ghost" href="#herramientas">Descubrir IAs</a>
+        </div>
+      </div>
+      <aside class="pulso glass" aria-label="Resumen del día">
+        <h2 class="pulso__titulo">Pulso del día</h2>
+        <ul class="pulso__lista">
+          <li><span class="chip chip--bueno">Buenas</span><strong id="cnt-bueno">–</strong></li>
+          <li><span class="chip chip--malo">Ojo</span><strong id="cnt-malo">–</strong></li>
+          <li><span class="chip chip--neutral">Para saber</span><strong id="cnt-neutral">–</strong></li>
+        </ul>
+        <p class="small muted">Clasificamos cada noticia según su efecto para la gente común. No es asesoría financiera.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="noticias">
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <p class="eyebrow">Al día</p>
+          <h2>Últimas noticias</h2>
+        </div>
+        <label class="buscar">
+          <span class="sr">Buscar noticias</span>
+          <input id="buscar" type="search" placeholder="Buscar: bitcoin, Fed, video…" autocomplete="off">
+        </label>
+      </div>
+      <div class="filtros" role="tablist" aria-label="Filtrar por tema" id="filtros">
+        <button class="filtro is-on" data-cat="todas" type="button">Todas</button>
+        <button class="filtro" data-cat="mercados" type="button">Mercados</button>
+        <button class="filtro" data-cat="cripto" type="button">Cripto</button>
+        <button class="filtro" data-cat="regulacion" type="button">Bloqueos y sanciones</button>
+        <button class="filtro" data-cat="ia" type="button">Inteligencia artificial</button>
+        <button class="filtro" data-cat="tecnologia" type="button">Tecnología</button>
+      </div>
+      <div class="grid-noticias" id="lista" aria-live="polite"></div>
+      <p class="center"><button class="btn btn--ghost" id="mas" type="button" hidden>Ver más noticias</button></p>
+      <p class="small muted center" id="estado"></p>
+    </div>
+  </section>
+
+  <section class="sec sec--hondo" id="alertas">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--claro">Lo no tan bueno</p>
+      <h2>Bloqueos, sanciones y alertas</h2>
+      <p class="lead lead--claro">Prohibiciones, multas, aranceles y apps bloqueadas: lo que conviene saber antes de que te afecte.</p>
+      <div class="alertas" id="alertas-lista"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="herramientas">
+    <div class="wrap">
+      <p class="eyebrow">Más allá de ChatGPT, Gemini y Claude</p>
+      <h2>Herramientas de IA que <span class="hl">casi nadie conoce</span></h2>
+      <p class="lead">Las tres grandes son excelentes, pero hay IAs especializadas que hacen mejor ciertas tareas: crear videos, editar fotos, clonar tu voz o armar presentaciones en minutos.</p>
+      <div class="filtros" id="filtros-ia" aria-label="Filtrar herramientas">
+        <button class="filtro is-on" data-cat="todas" type="button">Todas</button>
+        <button class="filtro" data-cat="video" type="button">Video</button>
+        <button class="filtro" data-cat="imagen" type="button">Imagen y foto</button>
+        <button class="filtro" data-cat="audio" type="button">Voz y música</button>
+        <button class="filtro" data-cat="escritura" type="button">Escritura</button>
+        <button class="filtro" data-cat="diseno" type="button">Diseño y presentaciones</button>
+        <button class="filtro" data-cat="productividad" type="button">Productividad</button>
+      </div>
+      <div class="grid-ia" id="ia-lista"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="boletin">
+    <div class="wrap narrow center">
+      <p class="eyebrow">Boletín semanal</p>
+      <h2>Recibe el resumen cada lunes</h2>
+      <p class="lead mx-auto">Cinco minutos de lectura: lo que movió los mercados, lo que se bloqueó y una IA nueva para probar.</p>
+      <form class="boletin" id="form-boletin" novalidate>
+        <label class="sr" for="correo">Tu correo</label>
+        <input id="correo" name="correo" type="email" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
+        <button class="btn btn--grad" type="submit">Suscribirme</button>
+      </form>
+      <p class="small muted" id="boletin-msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <span class="wordmark wordmark--sm">IA <span class="hl">News</span></span>
+      <a class="powered-by" href="https://disce-two.vercel.app/" rel="noopener">Powered by <strong>disce</strong></a>
+      <p class="small">Noticias al día para los estudiantes de disce y para cualquiera que quiera entender el mundo.</p>
+    </div>
+    <p class="small">Las noticias enlazan a sus medios originales. La información es educativa y no constituye asesoría financiera ni de inversión.</p>
+  </div>
+</footer>
+</body>
+</html>
