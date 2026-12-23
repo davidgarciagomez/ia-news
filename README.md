@@ -1,4 +1,4 @@
-# IA News · Powered by Disce
+# IA News · Powered by Disco Studio
 
 Noticias de mercados, cripto, tecnología e inteligencia artificial en español claro: lo bueno, los bloqueos y sanciones, y herramientas de IA poco conocidas.
 

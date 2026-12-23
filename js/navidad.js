@@ -1,5 +1,5 @@
 /* =========================================================
-   IA News · temporada navideña (mismo patrón que Disce)
+   IA News · temporada navideña (mismo patrón que Disco Studio)
    Se activa sola del 1 de diciembre al 6 de enero (Reyes).
    Para verla fuera de temporada: agrega ?navidad=1 a la dirección.
    - Ícono de la pestaña con la bufanda de Disco.
@@ -22,7 +22,7 @@
 
   /* ---------- Ícono de la pestaña ---------- */
   const icono = document.querySelector('link[rel="icon"]');
-  if (icono) icono.href = "assets/favicon-navidad.svg";
+  if (icono) icono.href = "assets/favicon-navidad.svg?v=10";
 
   /* ---------- Guirnalda de luces ---------- */
   const header = document.querySelector(".header");
@@ -45,14 +45,14 @@
 
   /* ---------- Tarjeta de Disco ---------- */
   const grid = document.querySelector(".hero__grid");
-  // Fija toda la temporada (sin botón de cerrar), igual que en Disce: desaparece sola el 7 de enero.
+  // Fija toda la temporada (sin botón de cerrar), igual que en Disco Studio: desaparece sola el 7 de enero.
   if (grid) {
     const t = document.createElement("aside");
     t.className = "navidad-tarjeta";
     t.setAttribute("aria-label", "Saludo de temporada");
     const img = document.createElement("img");
-    img.src = "assets/img/navidad-disco-tarjeta.webp";
-    img.alt = "Disco, el rinoceronte de Disce, con bufanda navideña y velitas";
+    img.src = "assets/img/navidad-disco-tarjeta.webp?v=10";
+    img.alt = "Disco, el rinoceronte de Disco Studio, con bufanda navideña y velitas";
     img.width = 400; img.height = 239;
     const texto = document.createElement("div");
     const titulo = document.createElement("strong");
@@ -113,7 +113,7 @@
     const k = antes ? Math.min((t - antes) / 16.67, 3) : 1;
     antes = t;
     ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-    // Blancos en oscuro; lilas en claro (sobre fondo claro el blanco no se ve)
+    // Blancos en oscuro; naranjas en claro (sobre fondo claro el blanco no se ve)
     const oscuro = raiz.getAttribute("data-theme") === "dark";
     for (const c of copos) {
       c.y += c.v * k;
@@ -122,7 +122,7 @@
       if (c.y > lienzo.height + 10) Object.assign(c, nuevoCopo(false));
       ctx.beginPath();
       ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      ctx.fillStyle = oscuro ? `rgba(255,255,255,${c.o})` : `rgba(151,125,255,${c.o * 0.7})`;
+      ctx.fillStyle = oscuro ? `rgba(255,255,255,${c.o})` : `rgba(255,129,36,${c.o * 0.8})`;
       ctx.fill();
     }
     cuadro = requestAnimationFrame(paso);
